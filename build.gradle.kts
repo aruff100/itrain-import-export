@@ -17,7 +17,7 @@ plugins {
 }
 
 group = "com.example"
-version = "3.4.2"
+version = "3.4.3"
 
 repositories {
     mavenCentral()
@@ -270,6 +270,8 @@ jlink {
         // (imageName), nur der Name der Installationsdatei bekommt das Kürzel.
         val osLabel = when {
             os.isWindows -> "Windows"
+            // Intel-Macs (Runner macos-15-intel) bekommen eine eigene Datei, sonst hätten beide .dmg denselben Namen.
+            os.isMacOsX && System.getProperty("os.arch") in listOf("x86_64", "amd64") -> "macOS-Intel"
             os.isMacOsX -> "macOS"
             else -> "Linux"
         }
@@ -281,7 +283,7 @@ jlink {
         // waeren ein Fehler) - "version" oben darf das "beta" tragen (zeigt
         // im Ueber-Dialog und beim Update-Check als Text an), appVersion
         // hier bleibt rein numerisch.
-        appVersion = "3.4.2"
+        appVersion = "3.4.3"
         vendor = "Andre Ruff"
 
         // Wird von jpackage als "--java-options" in das installierte
